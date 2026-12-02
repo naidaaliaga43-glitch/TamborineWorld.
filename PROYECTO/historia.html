@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historia - Ministerio de Panderos Nazaret</title>
+    <link rel="stylesheet" href="historia.css">
+    <style>
+      .album-historia {
+        background-color: #ffffff;
+        border-radius: 16px;
+        padding: 28px;
+        border: 1px solid #E2E8F0;
+        box-shadow: 0 4px 14px rgba(59, 7, 100, 0.07);
+        max-width: 100%;
+        overflow: hidden;
+      }
+
+      .album-historia h2 {
+        color: #3B0764;
+        font-size: 1.6rem;
+        margin: 8px 0 10px 0;
+      }
+
+      .album-historia > p {
+        color: #475569;
+        line-height: 1.6;
+        margin-bottom: 18px;
+      }
+
+      .caja-carrusel {
+        position: relative;
+        width: 100%;
+        display: flex;
+        align-items: center;
+      }
+
+      .pista-fotos {
+        display: flex;
+        flex-direction: row;
+        gap: 16px;
+        width: 100%;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+        padding: 6px 2px;
+      }
+
+      .pista-fotos::-webkit-scrollbar {
+        display: none;
+      }
+
+      .pista-fotos .foto-slide {
+        flex: 0 0 calc((100% - 32px) / 3);
+        width: calc((100% - 32px) / 3);
+        max-width: calc((100% - 32px) / 3);
+        height: 190px;
+        max-height: 190px;
+        object-fit: cover;
+        border-radius: 12px;
+        cursor: pointer;
+        border: 2px solid transparent;
+        box-shadow: 0 4px 10px rgba(59, 7, 100, 0.12);
+        transition: transform 0.2s ease, border-color 0.2s ease;
+      }
+
+      .pista-fotos .foto-slide:hover {
+        transform: translateY(-3px);
+        border-color: #F59E0B;
+      }
+
+      .flecha-carrusel {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 20;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 1px solid #F59E0B;
+        background-color: rgba(15, 23, 42, 0.85);
+        color: #FDE68A;
+        font-size: 18px;
+        line-height: 1;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .flecha-carrusel:hover {
+        background-color: #F59E0B;
+        color: #0F172A;
+      }
+
+      .flecha-carrusel.prev { left: 8px; }
+      .flecha-carrusel.next { right: 8px; }
+
+      /* VISOR EN GRANDE */
+      .modal-foto {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        background-color: rgba(15, 23, 42, 0.92);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .modal-foto.activo {
+        display: flex;
+      }
+
+      .modal-foto img {
+        max-width: 90vw;
+        max-height: 78vh;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        border-radius: 12px;
+        border: 3px solid #F59E0B;
+      }
+
+      .modal-foto .pie-foto {
+        margin-top: 12px;
+        color: #FDE68A;
+        font-size: 1rem;
+        text-align: center;
+      }
+
+      .modal-foto .btn-cerrar-modal {
+        position: absolute;
+        top: 16px;
+        right: 24px;
+        background: none;
+        border: none;
+        color: #ffffff;
+        font-size: 36px;
+        cursor: pointer;
+        line-height: 1;
+      }
+
+      @media (max-width: 768px) {
+        .pista-fotos .foto-slide {
+          flex: 0 0 80%;
+          width: 80%;
+          max-width: 80%;
+          height: 185px;
+          max-height: 185px;
+        }
+      }
+    </style>
+</head>
+<body>
+    <header class="encabezado-seccion">
+        <div>
+            <h1>Historia</h1>
+            <p>Ministerio de Panderos Nazaret</p>
+        </div>
+        <div class="derecha-cabecera">
+            <img src="img/logomin.jpg" alt="Logo Ministerio" class="logo-cabecera">
+            <a href="pagina2.html" class="btn-regresar">← Regresar</a>
+        </div>
+    </header>
+
+    <main class="contenedor-historia">
+
+        <!-- 1. INTRODUCCIÓN CON FOTO -->
+        <section class="tarjeta-historia introduccion">
+            <div class="texto-intro">
+                <span class="etiqueta-dorada">Nuestros Orígenes</span>
+                <h2>¿Cómo nació el Ministerio de Panderos?</h2>
+                <p>
+                    Todo comenzó con el deseo de adorar a Dios con excelencia y alegría.
+                    Lo que empezó como un pequeño grupo ensayando los fines de semana,
+                    fue creciendo por la gracia de Dios hasta convertirse en una familia
+                    unida por la danza y el pandero.
+                </p>
+            </div>
+            <img src="img/como nacio.jpeg" alt="Grupo del ministerio" class="img-intro">
+        </section>
+
+        <!-- 2. LÍNEA DE TIEMPO DE 8 AÑOS -->
+        <section class="seccion-timeline">
+            <h2 class="titulo-seccion">9 Años de Trayectoria (2017 - 2026)</h2>
+
+            <div class="timeline">
+                <div class="item-timeline">
+                    <div class="punto-dorado"></div>
+                    <div class="contenido-timeline">
+                        <span class="anio">2019 — El Llamado</span>
+                        <h3>Nuestros primeros ensayos</h3>
+                        <p>El inicio de esta visión con un pequeño grupo apasionado por adorar a Dios con panderos.</p>
+                    </div>
+                </div>
+
+                <div class="item-timeline">
+                    <div class="punto-dorado"></div>
+                    <div class="contenido-timeline">
+                        <span class="anio">2020 — Perseverancia</span>
+                        <h3>Adoración en tiempos difíciles</h3>
+                        <p>Nos mantuvimos firmes en oración y ensayos desde casa, fortaleciendo nuestra fe.</p>
+                    </div>
+                </div>
+
+                <div class="item-timeline">
+                    <div class="punto-dorado"></div>
+                    <div class="contenido-timeline">
+                        <span class="anio">2021 — Renovación</span>
+                        <h3>Regreso al altar y nuevos patrones</h3>
+                        <p>Volvimos a ministrar presencialmente incorporando nuevos ritmos y rutinas de danza.</p>
+                    </div>
+                </div>
+
+                <div class="item-timeline">
+                    <div class="punto-dorado"></div>
+                    <div class="contenido-timeline">
+                        <span class="anio">2022 — Crecimiento</span>
+                        <h3>Nuevas integrantes se suman</h3>
+                        <p>Dios trajo nuevas vidas al ministerio y comenzamos escuelas de formación básica.</p>
+                    </div>
+                </div>
+
+                <div class="item-timeline">
+                    <div class="punto-dorado"></div>
+                    <div class="contenido-timeline">
+                        <span class="anio">2023 — Primer Aniversario Especial</span>
+                        <h3>Congreso y ministración regional</h3>
+                        <p>Participamos en encuentros especiales llevando un mensaje de gozo y restauración.</p>
+                    </div>
+                </div>
+
+                <div class="item-timeline">
+                    <div class="punto-dorado"></div>
+                    <div class="contenido-timeline">
+                        <span class="anio">2024 — Excelencia</span>
+                        <h3>Uniformes y nuevos instrumentos</h3>
+                        <p>Renovamos nuestra identidad visual y sumamos cintas y banderas a las presentaciones.</p>
+                    </div>
+                </div>
+
+                <div class="item-timeline">
+                    <div class="punto-dorado"></div>
+                    <div class="contenido-timeline">
+                        <span class="anio">2025 — Consolidación</span>
+                        <h3>Formación de nuevas líderes</h3>
+                        <p>Preparamos a la siguiente generación para enseñar patrones y guiar los ensayos.</p>
+                    </div>
+                </div>
+
+                <div class="item-timeline">
+                    <div class="punto-dorado"></div>
+                    <div class="contenido-timeline">
+                        <span class="anio">2026 — Ministerio Panderos Nazaret</span>
+                        <h3>8 años exaltando su nombre</h3>
+                        <p>Seguimos avanzando con pasión, unidad y excelencia para que todo lo que somos alabe a Jehová.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. GALERÍA CARRUSEL DE RECUERDOS -->
+        <section class="album-historia">
+            <span class="etiqueta-dorada">Álbum de Recuerdos</span>
+            <h2>Momentos que Marcaron Nuestra Historia</h2>
+            <p>
+                Desliza con las flechas o toca cualquier imagen para verla en grande.
+            </p>
+
+            <div class="caja-carrusel">
+                <button type="button" class="flecha-carrusel prev" onclick="desplazarAlbum(-1)" aria-label="Anterior">&#10094;</button>
+
+                <div class="pista-fotos" id="pistaAlbum">
+                    <img src="img/marcaron.jpeg" alt="Primeros ensayos del ministerio (2019)" class="foto-slide" onclick="verFotoGrande(this)">
+                    <img src="img/marcaron2.jpeg" alt="Ministración especial en congregación" class="foto-slide" onclick="verFotoGrande(this)">
+                    <img src="img/marcaron3.jpeg" alt="Ensayo de patrones y coreografía" class="foto-slide" onclick="verFotoGrande(this)">
+                    <img src="img/marcaron4.jpeg" alt="Celebración de aniversario con panderos" class="foto-slide" onclick="verFotoGrande(this)">
+                  
+                    
+                </div>
+
+                <button type="button" class="flecha-carrusel next" onclick="desplazarAlbum(1)" aria-label="Siguiente">&#10095;</button>
+            </div>
+        </section>
+
+        <!-- 4. VERSÍCULO DESTACADO -->
+        <blockquote class="cita-biblica">
+            <p>“Alaben su nombre con danza; con pandero y arpa a él canten.”</p>
+            <footer>— Salmos 149:3</footer>
+        </blockquote>
+
+    </main>
+
+    <!-- MODAL PARA VER LA FOTO EN GRANDE -->
+    <div id="modalAlbum" class="modal-foto" onclick="cerrarFotoGrande()">
+        <button type="button" class="btn-cerrar-modal" onclick="cerrarFotoGrande()" aria-label="Cerrar">&times;</button>
+        <img id="imgModalAlbum" src="" alt="Vista ampliada">
+        <p id="textoModalAlbum" class="pie-foto"></p>
+    </div>
+
+    <footer class="footer">
+        <p class="correo">Contacto: ministeriopanderosnazaret@gmail.com</p>
+        <p class="derechos">Ministerio Panderos Nazaret - Todos los derechos reservados</p>
+    </footer>
+
+    <script>
+        function desplazarAlbum(sentido) {
+            const pista = document.getElementById("pistaAlbum");
+            pista.scrollBy({
+                left: sentido * (pista.clientWidth * 0.75),
+                behavior: "smooth"
+            });
+        }
+
+        function verFotoGrande(elementoImg) {
+            const modal = document.getElementById("modalAlbum");
+            const imgGrande = document.getElementById("imgModalAlbum");
+            const pie = document.getElementById("textoModalAlbum");
+
+            imgGrande.src = elementoImg.src;
+            pie.textContent = elementoImg.alt || "";
+            modal.classList.add("activo");
+        }
+
+        function cerrarFotoGrande() {
+            document.getElementById("modalAlbum").classList.remove("activo");
+        }
+
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") {
+                cerrarFotoGrande();
+            }
+        });
+    </script>
+</body>
+</html>

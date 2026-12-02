@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="devocionales.css">
+</head>
+<body>
+      <header class="encabezado-seccion">
+    <div>
+        <h1>Devocionales</h1>
+        <p>Ministerio de Panderos Nazaret</p>
+    </div>
+    <div class="derecha-cabecera">
+            <img src="img/logomin.jpg" alt="Logo Ministerio" class="logo-cabecera">
+            <a href="pagina2.html" class="btn-regresar">← Regresar</a>
+        </div>
+    </header>
+
+    <main class="contenedor-devocional">
+        <section class="barra-fecha">
+            <div class="controles-fecha">
+                <label for="selectMes">Mes:</label>
+                <select id="selectMes" class="selector-biblia" onchange="actualizarDiasDelMes(); mostrarDevocionalSeleccionado();"></select>
+
+                <label for="selectDia">Día:</label>
+                <select id="selectDia" class="selector-biblia" onchange="mostrarDevocionalSeleccionado();"></select>
+            </div>
+
+            <div class="controles-fecha">
+                <button type="button" class="btn-dia-nav" onclick="cambiarDia(-1)">← Día anterior</button>
+                <button type="button" class="btn-dia-nav btn-hoy" onclick="irAHoy()">Hoy</button>
+                <button type="button" class="btn-dia-nav" onclick="cambiarDia(1)">Día siguiente →</button>
+            </div>
+        </section>
+
+        <article class="hoja-biblia">
+            <div class="encabezado-hoja">
+                <span class="fecha-actual" id="etiquetaFecha"></span>
+                <span class="numero-dia-ano" id="etiquetaDiaAno"></span>
+            </div>
+
+            <h2 class="titulo-devocional" id="tituloDev"></h2>
+
+            <div class="pasaje-biblico">
+                <span class="referencia-biblica" id="refBiblica"></span>
+                <p class="texto-versiculo" id="textoVersiculo"></p>
+            </div>
+
+            <div class="reflexion-biblia" id="cuerpoReflexion"></div>
+
+            <div class="caja-oracion">
+                <h3>Oración y Aplicación</h3>
+                <p id="textoOracion"></p>
+            </div>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <p class="correo">Contacto: ministeriopanderosnazaret@gmail.com</p>
+        <p class="derechos">Ministerio Panderos Nazaret - Todos los derechos reservados</p>
+    </footer>
+
+    <script>
+        const nombresMeses = [
+            "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+            "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
+        ];
+
+        const devocionalesPersonalizados = {
+            "01-01": {
+                titulo: "Comenzando el año con alabanza",
+                referencia: "Salmos 149:3",
+                versiculo: "“Alaben su nombre con danza; con pandero y arpa a él canten.”",
+                parrafos: [
+                    "Cada comienzo de año es una invitación a poner a Dios en el centro de todo lo que hacemos. Antes de preocuparnos por los planes, los ensayos o las metas, levantemos un corazón agradecido.",
+                    "El pandero en la Biblia no solo representa un instrumento musical, sino una actitud de gozo, celebración y confianza en que Dios ya va delante de nosotros."
+                ],
+                oracion: "Señor, en este nuevo día y comienzo de año te entrego mi vida, mi voz y cada movimiento. Haz que mi alabanza sea sincera y llena de tu paz. Amén."
+            },
+            "11-23": {
+                titulo: "Adorar en medio de la rutina",
+                referencia: "Salmos 34:1",
+                versiculo: "“Bendeciré a Jehová en todo tiempo; su alabanza estará de continuo en mi boca.”",
+                parrafos: [
+                    "Es fácil alabar cuando todo sale perfecto o cuando tenemos un día libre; el verdadero crecimiento espiritual se nota cuando decidimos bendecir a Dios en medio de las responsabilidades diarias, el cansancio o las pruebas.",
+                    "Como parte de un ministerio, cada ensayo y cada momento de oración nos recuerda que no tocamos para impresionar, sino para exaltar a quien sostiene nuestra vida."
+                ],
+                oracion: "Padre celestial, ayúdame a mantener un espíritu agradecido hoy, aun cuando tenga muchas tareas. Renueva mis fuerzas y guíame en todo paso. Amén."
+            }
+        };
+
+        const bancoTemas = [
+            {
+                titulo: "Gozo que proviene de Dios",
+                referencia: "Nehemías 8:10",
+                versiculo: "“No os entristezcáis, porque el gozo de Jehová es vuestra fuerza.”",
+                enfoque: "El gozo bíblico no depende de las circunstancias cambiantes, sino de la presencia constante de Dios."
+            },
+            {
+                titulo: "Excelencia en lo que hacemos",
+                referencia: "Colosenses 3:23",
+                versiculo: "“Y todo lo que hagáis, hacedlo de corazón, como para el Señor y no para los hombres.”",
+                enfoque: "Cada ensayo, cada detalle y cada presentación cobra valor eterno cuando se hace con amor a Dios."
+            },
+            {
+                titulo: "Unidad en el cuerpo",
+                referencia: "Salmos 133:1",
+                versiculo: "“¡Mirad cuán bueno y cuán delicioso es habitar los hermanos juntos en armonía!”",
+                enfoque: "Un ministerio florece cuando caminamos en unidad, paciencia y apoyo mutuo."
+            },
+            {
+                titulo: "Lámpara a nuestros pies",
+                referencia: "Salmos 119:105",
+                versiculo: "“Lámpara es a mis pies tu palabra, y lumbrera a mi camino.”",
+                enfoque: "La Escritura aclara nuestras decisiones y nos mantiene firmes en el camino correcto."
+            },
+            {
+                titulo: "Confianza en tiempos de espera",
+                referencia: "Isaías 40:31",
+                versiculo: "“Pero los que esperan a Jehová tendrán nuevas fuerzas; levantarán alas como las águilas.”",
+                enfoque: "Esperar en Dios no es perder el tiempo; es recibir nuevas fuerzas para avanzar."
+            },
+            {
+                titulo: "Un corazón agradecido",
+                referencia: "1 Tesalonicenses 5:18",
+                versiculo: "“Dad gracias en todo, porque esta es la voluntad de Dios para con vosotros en Cristo Jesús.”",
+                enfoque: "La gratitud transforma la manera en que miramos nuestras bendiciones y aprendizajes."
+            }
+        ];
+
+        function diasEnMes(mesIndex, anio = 2026) {
+            return new Date(anio, mesIndex + 1, 0).getDate();
+        }
+
+        function diaDelAnio(mesIndex, dia) {
+            const fecha = new Date(2026, mesIndex, dia);
+            const inicio = new Date(2026, 0, 0);
+            const diff = fecha - inicio;
+            return Math.floor(diff / (1000 * 60 * 60 * 24));
+        }
+
+        function poblarMeses() {
+            const selectMes = document.getElementById("selectMes");
+            selectMes.innerHTML = "";
+            nombresMeses.forEach((nombre, index) => {
+                const option = document.createElement("option");
+                option.value = index;
+                option.textContent = nombre;
+                selectMes.appendChild(option);
+            });
+        }
+
+        function actualizarDiasDelMes(diaDeseado = null) {
+            const selectMes = document.getElementById("selectMes");
+            const selectDia = document.getElementById("selectDia");
+            const mesIndex = parseInt(selectMes.value, 10);
+            const totalDias = diasEnMes(mesIndex, 2026);
+            const diaActualSeleccionado = diaDeseado || parseInt(selectDia.value, 10) || 1;
+
+            selectDia.innerHTML = "";
+            for (let d = 1; d <= totalDias; d++) {
+                const option = document.createElement("option");
+                option.value = d;
+                option.textContent = d;
+                selectDia.appendChild(option);
+            }
+
+            selectDia.value = Math.min(diaActualSeleccionado, totalDias);
+        }
+
+        function obtenerDevocional(mesIndex, dia) {
+            const clave = `${String(mesIndex + 1).padStart(2, "0")}-${String(dia).padStart(2, "0")}`;
+            if (devocionalesPersonalizados[clave]) {
+                return devocionalesPersonalizados[clave];
+            }
+
+            const numDia = diaDelAnio(mesIndex, dia);
+            const tema = bancoTemas[(numDia - 1) % bancoTemas.length];
+
+            return {
+                titulo: `${tema.titulo} (Día ${numDia})`,
+                referencia: tema.referencia,
+                versiculo: tema.versiculo,
+                parrafos: [
+                    `Hoy, ${dia} de ${nombresMeses[mesIndex]}, meditamos en ${tema.referencia}. ${tema.enfoque}`,
+                    "Dedica unos minutos en silencio para leer el capítulo completo al que pertenece este versículo y pregúntale a Dios cómo aplicar esta verdad en tu vida personal y en tu servicio hoy."
+                ],
+                oracion: `Señor, gracias por tu palabra en este ${dia} de ${nombresMeses[mesIndex]}. Ayúdame a vivir conforme a ${tema.referencia} y a reflejar tu amor en todo lo que hago. Amén.`
+            };
+        }
+
+        function mostrarDevocionalSeleccionado() {
+            const mesIndex = parseInt(document.getElementById("selectMes").value, 10);
+            const dia = parseInt(document.getElementById("selectDia").value, 10);
+            const numDia = diaDelAnio(mesIndex, dia);
+            const devo = obtenerDevocional(mesIndex, dia);
+
+            document.getElementById("etiquetaFecha").textContent = `${dia} de ${nombresMeses[mesIndex]}`;
+            document.getElementById("etiquetaDiaAno").textContent = `Día ${numDia} de 365`;
+            document.getElementById("tituloDev").textContent = devo.titulo;
+            document.getElementById("refBiblica").textContent = devo.referencia;
+            document.getElementById("textoVersiculo").textContent = devo.versiculo;
+
+            const contenedorReflexion = document.getElementById("cuerpoReflexion");
+            contenedorReflexion.innerHTML = "";
+            devo.parrafos.forEach((texto) => {
+                const p = document.createElement("p");
+                p.textContent = texto;
+                contenedorReflexion.appendChild(p);
+            });
+
+            document.getElementById("textoOracion").textContent = devo.oracion;
+        }
+
+        function cambiarDia(delta) {
+            const selectMes = document.getElementById("selectMes");
+            const selectDia = document.getElementById("selectDia");
+            let mesIndex = parseInt(selectMes.value, 10);
+            let dia = parseInt(selectDia.value, 10) + delta;
+
+            if (dia < 1) {
+                mesIndex = (mesIndex - 1 + 12) % 12;
+                dia = diasEnMes(mesIndex, 2026);
+            } else if (dia > diasEnMes(mesIndex, 2026)) {
+                mesIndex = (mesIndex + 1) % 12;
+                dia = 1;
+            }
+
+            selectMes.value = mesIndex;
+            actualizarDiasDelMes(dia);
+            mostrarDevocionalSeleccionado();
+        }
+
+        function irAHoy() {
+            const hoy = new Date();
+            document.getElementById("selectMes").value = hoy.getMonth();
+            actualizarDiasDelMes(hoy.getDate());
+            mostrarDevocionalSeleccionado();
+        }
+
+        poblarMeses();
+        irAHoy();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,280 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #F8F7FC;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: #1E1B4B;
+}
+
+/* CABECERA DE SUBPÁGINA */
+.encabezado-seccion {
+  background: linear-gradient(90deg, #0F172A, #3B0764, #9D174D);
+  padding: 16px 24px;
+  border-bottom: 3px solid #F59E0B;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.encabezado-seccion h1 {
+  font-family: "Brush Script MT", cursive;
+  font-size: 2.5rem;
+  margin: 0;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.encabezado-seccion p {
+  font-family: monospace;
+  font-size: 1.05rem;
+  margin: 4px 0 0 0;
+  color: #FDE68A;
+}
+
+.derecha-cabecera {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-cabecera {
+  height: 68px;
+  width: 68px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.btn-regresar {
+  display: inline-block;
+  padding: 5px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid #F59E0B;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-regresar:hover {
+  background-color: #F59E0B;
+  color: #0F172A;
+}
+
+/* CONTENEDOR DEVOCIONAL */
+.contenedor-devocional {
+  max-width: 920px;
+  margin: 32px auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* BARRA SELECTORA DE FECHA TIPO CALENDARIO / ÍNDICE BÍBLICO */
+.barra-fecha {
+  background-color: #ffffff;
+  border: 1px solid #E2E8F0;
+  border-left: 6px solid #F59E0B;
+  border-radius: 16px;
+  padding: 20px 24px;
+  box-shadow: 0 4px 14px rgba(59, 7, 100, 0.07);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.controles-fecha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.controles-fecha label {
+  font-weight: 700;
+  color: #3B0764;
+  font-size: 0.95rem;
+}
+
+.selector-biblia {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #CBD5E1;
+  background-color: #FAF8FF;
+  color: #1E1B4B;
+  font-weight: 600;
+}
+
+.btn-dia-nav {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid #6D28D9;
+  background-color: #6D28D9;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-dia-nav:hover {
+  background-color: #4C1D95;
+  transform: translateY(-1px);
+}
+
+.btn-hoy {
+  background-color: #FEF3C7;
+  color: #92400E;
+  border-color: #F59E0B;
+}
+
+.btn-hoy:hover {
+  background-color: #F59E0B;
+  color: #0F172A;
+}
+
+/* HOJA TIPO BIBLIA DEVOCIONAL */
+.hoja-biblia {
+  background-color: #FFFDF9;
+  border: 1px solid #E6DEC8;
+  border-top: 5px solid #3B0764;
+  border-radius: 16px;
+  padding: 36px 34px;
+  box-shadow: 0 8px 24px rgba(59, 7, 100, 0.09);
+}
+
+.encabezado-hoja {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 16px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid #E6DEC8;
+}
+
+.fecha-actual {
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: #9D174D;
+}
+
+.numero-dia-ano {
+  background-color: #EDE9FE;
+  color: #3B0764;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.titulo-devocional {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+  color: #1E1B4B;
+  margin-bottom: 20px;
+  line-height: 1.25;
+}
+
+/* RECUADRO DE PASAJE / VERSÍCULO */
+.pasaje-biblico {
+  background-color: #FAF8FF;
+  border-left: 4px solid #F59E0B;
+  padding: 18px 22px;
+  border-radius: 0 12px 12px 0;
+  margin-bottom: 24px;
+}
+
+.referencia-biblica {
+  font-weight: 700;
+  color: #3B0764;
+  font-size: 1rem;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.texto-versiculo {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: #292524;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* CUERPO DE REFLEXIÓN */
+.reflexion-biblia p {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.08rem;
+  line-height: 1.85;
+  color: #334155;
+  margin-bottom: 16px;
+  text-align: justify;
+}
+
+/* CIERRE: ORACIÓN Y APLICACIÓN */
+.caja-oracion {
+  margin-top: 24px;
+  background: linear-gradient(135deg, #3B0764, #4C1D95);
+  color: #ffffff;
+  padding: 22px 24px;
+  border-radius: 14px;
+  border-bottom: 3px solid #F59E0B;
+}
+
+.caja-oracion h3 {
+  color: #FDE68A;
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+.caja-oracion p {
+  margin: 0;
+  line-height: 1.65;
+  font-size: 1rem;
+  color: #F8FAFC;
+}
+
+/* FOOTER */
+.footer {
+  background: linear-gradient(90deg, #0F172A, #3B0764, #9D174D);
+  color: white;
+  padding: 20px 10px;
+  margin-top: 40px;
+  text-align: center;
+  border-top: 3px solid #F59E0B;
+}
+
+.footer p {
+  margin: 4px 0;
+  font-size: 13px;
+}
+
+.correo::before { content: "✉ "; }
+.derechos::before { content: "® "; }
+
+@media (max-width: 650px) {
+  .hoja-biblia {
+    padding: 24px 18px;
+  }
+
+  .titulo-devocional {
+    font-size: 1.55rem;
+  }
+
+  .reflexion-biblia p {
+    text-align: left;
+  }
+}
